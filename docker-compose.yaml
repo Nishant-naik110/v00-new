@@ -1,0 +1,22 @@
+version: "3"
+
+services:
+  web-fraud-container:
+    image: web-fraud-ui:latest
+    container_name: web-fraud-ui
+    build:
+      context: ./
+      dockerfile: ./Dockerfile
+    ports:
+      - "58047:3000"
+    restart: always
+    networks:
+      web-fraud-network:
+        ipv4_address: 72.8.0.10
+
+networks:
+  web-fraud-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 72.8.0.0/15
